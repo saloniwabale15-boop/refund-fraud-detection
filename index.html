@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Return & Refund Fraud Detection</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            padding:20px;
+        }
+        .container{
+            width:800px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+        h1{color:#2c3e50;}
+        input,select{
+            width:100%;
+            padding:8px;
+            margin:5px 0;
+        }
+        button{
+            background:#27ae60;
+            color:white;
+            padding:10px;
+            border:none;
+            cursor:pointer;
+        }
+        #result{
+            margin-top:20px;
+            font-size:18px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+<h1>Return & Refund Request</h1>
+<label>Order Amount (₹)</label>
+<input type="number" id="price">
+
+<label>Number of Previous Returns</label>
+<input type="number" id="returns">
+
+<label>Account Age (Days)</label>
+<input type="number" id="age">
+
+<label>Return Reason</label>
+<select id="reason">
+<option>Damaged</option>
+<option>Wrong Item</option>
+<option>Not Needed</option>
+<option>Fake Complaint</option>
+</select>
+
+<label>Days After Delivery Returned</label>
+<input type="number" id="days">
+
+<button onclick="checkFraud()">Check Fraud</button>
+
+<div id="result"></div>
+<script>
+function checkFraud(){
+
+let score = 0;
+
+let price = document.getElementById("price").value;
+let returns = document.getElementById("returns").value;
+let age = document.getElementById("age").value;
+let reason = document.getElementById("reason").value;
+let days = document.getElementById("days").value;
+
+
+// RULES
+
+if(returns > 5) score += 30;
+if(price > 5000) score += 25;
+if(age < 10) score += 20;
+if(reason == "Fake Complaint") score += 15;
+if(days <= 1) score += 10;
+
+
+// RESULT
+let resultText = "";
+
+if(score <= 30)
+resultText = "✅ Genuine Customer";
+
+else if(score <= 60)
+resultText = "⚠ Suspicious User";
+
+else
+resultText = "🚨 Fraud Detected";
+
+
+document.getElementById("result").innerHTML =
+"Fraud Score: " + score + "<br>Status: " + resultText;
+
+}
+</script>
+let records = [];
+<h1>Admin Dashboard</h1>
+<p>Total Requests: <span id="total">0</span></p>
+<p>Fraud Cases: <span id="fraud">0</span></p>
+
